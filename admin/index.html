@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin — Anushka Nirmal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --paper: #fff3ee;
+  --ink:   #2b1230;
+  --soft:  #6d5568;
+  --mag:   #f72585;
+  --org:   #ff6a1f;
+  --grad:  linear-gradient(135deg, #ff6a1f, #f72585);
+  --f1:    "Bricolage Grotesque", Georgia, serif;
+  --f2:    "Instrument Sans", system-ui, sans-serif;
+  --card:  #fff;
+  --radius: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+body {
+  font-family: var(--f2);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ---------- Layout ---------- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+  position: sticky; top: 0; z-index: 10;
+}
+.top-bar h1 { font: 800 1.3rem var(--f1); }
+.top-bar h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.top-bar .actions { display: flex; gap: .6rem; align-items: center; }
+.top-bar .user-email { font-size: .85rem; color: var(--soft); }
+
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--ink);
+  background: var(--card);
+  overflow-x: auto;
+}
+.tab-btn {
+  font: 500 .95rem var(--f2);
+  padding: .85rem 1.6rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--soft);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--mag); border-bottom-color: var(--mag); font-weight: 600; }
+
+.panel { display: none; padding: clamp(1rem, 4vw, 3rem); max-width: 960px; margin: 0 auto; }
+.panel.active { display: block; }
+
+/* ---------- Login ---------- */
+#login-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 2rem;
+}
+.login-card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 6px 6px 0 var(--mag);
+}
+.login-card h2 { font: 800 1.6rem var(--f1); margin-bottom: 1.5rem; text-align: center; }
+.login-card label { display: block; font-weight: 500; margin-bottom: .3rem; }
+.login-card input {
+  width: 100%; padding: .7rem; border: 2px solid var(--ink);
+  border-radius: 8px; font: inherit; margin-bottom: 1rem;
+}
+.login-card input:focus { outline: none; border-color: var(--mag); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font: 600 .9rem var(--f2); padding: .6rem 1.2rem;
+  border-radius: 8px; border: 2px solid var(--ink);
+  cursor: pointer; transition: background .2s, transform .15s;
+  background: var(--card); color: var(--ink);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: var(--mag); border-color: var(--mag); }
+.btn.danger { border-color: #e53e3e; color: #e53e3e; }
+.btn.danger:hover { background: #e53e3e; color: #fff; }
+.btn.sm { font-size: .8rem; padding: .4rem .8rem; }
+
+/* ---------- Cards & Tables ---------- */
+.card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 4px 4px 0 rgba(43,18,48,.08);
+}
+.card h3 { font: 800 1.1rem var(--f1); margin-bottom: .5rem; }
+.card p { color: var(--soft); font-size: .92rem; line-height: 1.5; }
+.card .meta { font-size: .8rem; color: var(--soft); margin-top: .5rem; }
+.card .actions { display: flex; gap: .5rem; margin-top: .8rem; flex-wrap: wrap; }
+
+.badge {
+  display: inline-block; font-size: .75rem; font-weight: 600;
+  padding: .2rem .6rem; border-radius: 999px;
+}
+.badge.new  { background: var(--mag); color: #fff; }
+.badge.read { background: #f0e6d2; color: var(--ink); }
+.badge.replied { background: #d4edda; color: #155724; }
+
+.filter-bar { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+.filter-bar select, .filter-bar input {
+  padding: .5rem .8rem; border: 2px solid var(--ink);
+  border-radius: 8px; font: inherit; background: var(--card);
+}
+
+/* ---------- Forms (project / portfolio edit) ---------- */
+.edit-form { margin-top: 1rem; }
+.edit-form label { display: block; font-weight: 500; margin-bottom: .2rem; margin-top: .8rem; }
+.edit-form input, .edit-form textarea, .edit-form select {
+  width: 100%; padding: .6rem; border: 2px solid var(--ink);
+  border-radius: 8px; font: inherit;
+}
+.edit-form input:focus, .edit-form textarea:focus { outline: none; border-color: var(--mag); }
+.edit-form .row { display: flex; gap: .5rem; margin-top: 1rem; }
+
+.empty { text-align: center; padding: 3rem 1rem; color: var(--soft); font-size: 1.1rem; }
+.error-msg { color: #e53e3e; font-size: .85rem; margin-top: .3rem; }
+.success-msg { color: #38a169; font-size: .85rem; margin-top: .3rem; }
+.loading { text-align: center; padding: 2rem; color: var(--soft); }
+
+@media (max-width: 600px) {
+  .top-bar h1 { font-size: 1.1rem; }
+  .tab-btn { padding: .7rem 1rem; font-size: .85rem; }
+  .card { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN VIEW ==================== -->
+<div id="login-view">
+  <div class="login-card">
+    <h2>Admin Login</h2>
+    <form id="login-form">
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" required autocomplete="email" />
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" required autocomplete="current-password" />
+      <button class="btn solid" type="submit" style="width:100%;justify-content:center;margin-top:.5rem">Sign in</button>
+      <p id="login-error" class="error-msg" style="text-align:center;margin-top:.8rem"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== ADMIN VIEW ==================== -->
+<div id="admin-view" style="display:none">
+  <div class="top-bar">
+    <h1><span>AN</span> Admin</h1>
+    <div class="actions">
+      <span class="user-email" id="admin-email"></span>
+      <button class="btn sm" id="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="messages">Messages</button>
+    <button class="tab-btn" data-tab="projects">Projects</button>
+    <button class="tab-btn" data-tab="portfolio">Portfolio Info</button>
+  </div>
+
+  <!-- Messages Panel -->
+  <div class="panel active" id="panel-messages">
+    <div class="filter-bar">
+      <select id="msg-filter">
+        <option value="all">All messages</option>
+        <option value="new">New</option>
+        <option value="read">Read</option>
+        <option value="replied">Replied</option>
+      </select>
+    </div>
+    <div id="messages-list"><p class="loading">Loading…</p></div>
+  </div>
+
+  <!-- Projects Panel -->
+  <div class="panel" id="panel-projects">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <h2 style="font:800 1.3rem var(--f1)">Projects</h2>
+      <button class="btn solid" id="add-project-btn">+ Add Project</button>
+    </div>
+    <div id="projects-list"><p class="loading">Loading…</p></div>
+
+    <!-- Project Form Modal -->
+    <div id="project-form-wrap" style="display:none">
+      <div class="card edit-form">
+        <h3 id="project-form-title">Add Project</h3>
+        <form id="project-form">
+          <input type="hidden" id="pf-id" />
+          <label>Title</label>
+          <input id="pf-title" required maxlength="200" />
+          <label>Category</label>
+          <input id="pf-category" maxlength="100" />
+          <label>Blurb</label>
+          <input id="pf-blurb" maxlength="500" />
+          <label>Description</label>
+          <textarea id="pf-description" rows="3" maxlength="5000"></textarea>
+          <label>Features (one per line)</label>
+          <textarea id="pf-features" rows="3"></textarea>
+          <label>Technologies (comma separated)</label>
+          <input id="pf-technologies" />
+          <label>GitHub URL</label>
+          <input id="pf-github" type="url" maxlength="500" />
+          <label>Live Demo URL</label>
+          <input id="pf-demo" type="url" maxlength="500" />
+          <label>Image URL</label>
+          <input id="pf-image" type="url" maxlength="500" />
+          <label>Sort Order</label>
+          <input id="pf-sort" type="number" value="0" />
+          <label style="display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem">
+            <input id="pf-featured" type="checkbox" /> Featured
+          </label>
+          <div class="row">
+            <button class="btn solid" type="submit">Save</button>
+            <button class="btn" type="button" id="pf-cancel">Cancel</button>
+          </div>
+          <p id="pf-error" class="error-msg"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Info Panel -->
+  <div class="panel" id="panel-portfolio">
+    <h2 style="font:800 1.3rem var(--f1);margin-bottom:1.5rem">Portfolio Info</h2>
+    <div id="portfolio-list"><p class="loading">Loading…</p></div>
+  </div>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ── Globals ──────────────────────────────────────────────
+  let supabase = null;
+  let currentUser = null;
+
+  // ── DOM refs ─────────────────────────────────────────────
+  const $ = (s, p) => (p || document).querySelector(s);
+  const $$ = (s, p) => [...(p || document).querySelectorAll(s)];
+
+  const loginView   = $("#login-view");
+  const adminView   = $("#admin-view");
+  const loginForm   = $("#login-form");
+  const loginError  = $("#login-error");
+  const adminEmail  = $("#admin-email");
+  const logoutBtn   = $("#logout-btn");
+
+  // ── Init: fetch config then set up Supabase ──────────────
+  async function init() {
+    try {
+      const res = await fetch("/api/config");
+      if (!res.ok) throw new Error("Config endpoint failed");
+      const cfg = await res.json();
+      supabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+
+      // Check existing session
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        await verifyAdmin(session.user);
+      }
+    } catch (e) {
+      loginError.textContent = "Cannot connect to server. Please try later.";
+      console.error(e);
+    }
+  }
+
+  // ── Auth ─────────────────────────────────────────────────
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    loginError.textContent = "";
+    const email = $("#login-email").value.trim();
+    const password = $("#login-password").value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      loginError.textContent = error.message;
+      return;
+    }
+    await verifyAdmin(data.user);
+  });
+
+  async function verifyAdmin(user) {
+    // Check admin_users table
+    const { data, error } = await supabase
+      .from("admin_users")
+      .select("id")
+      .eq("id", user.id)
+      .single();
+
+    if (error || !data) {
+      await supabase.auth.signOut();
+      loginError.textContent = "This account is not an admin.";
+      return;
+    }
+
+    currentUser = user;
+    adminEmail.textContent = user.email;
+    loginView.style.display = "none";
+    adminView.style.display = "block";
+    loadMessages();
+  }
+
+  logoutBtn.addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    currentUser = null;
+    adminView.style.display = "none";
+    loginView.style.display = "flex";
+    loginError.textContent = "";
+  });
+
+  // ── Tabs ─────────────────────────────────────────────────
+  $$(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".tab-btn").forEach((b) => b.classList.remove("active"));
+      $$(".panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      $(`#panel-${btn.dataset.tab}`).classList.add("active");
+
+      if (btn.dataset.tab === "messages")  loadMessages();
+      if (btn.dataset.tab === "projects")  loadProjects();
+      if (btn.dataset.tab === "portfolio") loadPortfolio();
+    });
+  });
+
+  // ── Safely render text (never innerHTML for user content) ──
+  function text(el, str) { el.textContent = str; }
+
+  // ── MESSAGES ─────────────────────────────────────────────
+  async function loadMessages() {
+    const list = $("#messages-list");
+    list.innerHTML = '<p class="loading">Loading…</p>';
+
+    const filter = $("#msg-filter").value;
+    let query = supabase.from("contact_messages").select("*").order("created_at", { ascending: false });
+    if (filter !== "all") query = query.eq("status", filter);
+
+    const { data, error } = await query;
+    if (error) { list.innerHTML = '<p class="error-msg">Failed to load messages.</p>'; return; }
+    if (!data.length) { list.innerHTML = '<p class="empty">No messages.</p>'; return; }
+
+    list.innerHTML = "";
+    data.forEach((msg) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const h3 = document.createElement("h3");
+      text(h3, msg.name);
+      card.appendChild(h3);
+
+      const emailP = document.createElement("p");
+      text(emailP, msg.email);
+      emailP.style.fontSize = ".85rem";
+      card.appendChild(emailP);
+
+      if (msg.subject) {
+        const subP = document.createElement("p");
+        text(subP, "Subject: " + msg.subject);
+        subP.style.fontWeight = "600";
+        subP.style.marginTop = ".4rem";
+        card.appendChild(subP);
+      }
+
+      const msgP = document.createElement("p");
+      text(msgP, msg.message);
+      msgP.style.marginTop = ".4rem";
+      card.appendChild(msgP);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const badge = document.createElement("span");
+      badge.className = `badge ${msg.status}`;
+      text(badge, msg.status);
+      meta.appendChild(badge);
+      const date = document.createElement("span");
+      text(date, " · " + new Date(msg.created_at).toLocaleString());
+      meta.appendChild(date);
+      card.appendChild(meta);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      if (msg.status === "new") {
+        const readBtn = document.createElement("button");
+        readBtn.className = "btn sm";
+        text(readBtn, "Mark Read");
+        readBtn.onclick = () => updateMsgStatus(msg.id, "read");
+        actions.appendChild(readBtn);
+      }
+      if (msg.status !== "replied") {
+        const repBtn = document.createElement("button");
+        repBtn.className = "btn sm";
+        text(repBtn, "Mark Replied");
+        repBtn.onclick = () => updateMsgStatus(msg.id, "replied");
+        actions.appendChild(repBtn);
+      }
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn sm danger";
+      text(delBtn, "Delete");
+      delBtn.onclick = () => deleteMessage(msg.id);
+      actions.appendChild(delBtn);
+
+      card.appendChild(actions);
+      list.appendChild(card);
+    });
+  }
+
+  $("#msg-filter").addEventListener("change", loadMessages);
+
+  async function updateMsgStatus(id, status) {
+    await supabase.from("contact_messages").update({ status }).eq("id", id);
+    loadMessages();
+  }
+
+  async function deleteMessage(id) {
+    if (!confirm("Delete this message?")) return;
+    await supabase.from("contact_messages").delete().eq("id", id);
+    loadMessages();
+  }
+
+  // ── PROJECTS ─────────────────────────────────────────────
+  async function loadProjects() {
+    const list = $("#projects-list");
+    list.innerHTML = '<p class="loading">Loading…</p>';
+
+    const { data, error } = await supabase
+      .from("projects").select("*").order("sort_order", { ascending: true });
+    if (error) { list.innerHTML = '<p class="error-msg">Failed to load projects.</p>'; return; }
+    if (!data.length) { list.innerHTML = '<p class="empty">No projects yet.</p>'; return; }
+
+    list.innerHTML = "";
+    data.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const h3 = document.createElement("h3");
+      text(h3, `${p.sort_order}. ${p.title}`);
+      card.appendChild(h3);
+
+      const cat = document.createElement("p");
+      text(cat, p.category);
+      cat.style.fontWeight = "600";
+      card.appendChild(cat);
+
+      const desc = document.createElement("p");
+      text(desc, p.blurb || p.description);
+      card.appendChild(desc);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      if (p.featured) {
+        const badge = document.createElement("span");
+        badge.className = "badge new";
+        text(badge, "Featured");
+        meta.appendChild(badge);
+      }
+      const techs = document.createElement("span");
+      text(techs, " " + (p.technologies || []).join(", "));
+      meta.appendChild(techs);
+      card.appendChild(meta);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "btn sm";
+      text(editBtn, "Edit");
+      editBtn.onclick = () => openProjectForm(p);
+      actions.appendChild(editBtn);
+
+      const featBtn = document.createElement("button");
+      featBtn.className = "btn sm";
+      text(featBtn, p.featured ? "Unfeature" : "Feature");
+      featBtn.onclick = () => toggleFeatured(p.id, !p.featured);
+      actions.appendChild(featBtn);
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn sm danger";
+      text(delBtn, "Delete");
+      delBtn.onclick = () => deleteProject(p.id);
+      actions.appendChild(delBtn);
+
+      card.appendChild(actions);
+      list.appendChild(card);
+    });
+  }
+
+  async function toggleFeatured(id, featured) {
+    await supabase.from("projects").update({ featured }).eq("id", id);
+    loadProjects();
+  }
+
+  async function deleteProject(id) {
+    if (!confirm("Delete this project?")) return;
+    await supabase.from("projects").delete().eq("id", id);
+    loadProjects();
+  }
+
+  // Project form
+  const projectFormWrap = $("#project-form-wrap");
+  const projectForm     = $("#project-form");
+
+  $("#add-project-btn").addEventListener("click", () => openProjectForm(null));
+  $("#pf-cancel").addEventListener("click", () => { projectFormWrap.style.display = "none"; });
+
+  function openProjectForm(p) {
+    const title = $("#project-form-title");
+    text(title, p ? "Edit Project" : "Add Project");
+    $("#pf-id").value            = p ? p.id : "";
+    $("#pf-title").value         = p ? p.title : "";
+    $("#pf-category").value      = p ? p.category : "";
+    $("#pf-blurb").value         = p ? p.blurb : "";
+    $("#pf-description").value   = p ? p.description : "";
+    $("#pf-features").value      = p ? (p.features || []).join("\n") : "";
+    $("#pf-technologies").value  = p ? (p.technologies || []).join(", ") : "";
+    $("#pf-github").value        = p ? p.github_url : "";
+    $("#pf-demo").value          = p ? p.live_demo_url : "";
+    $("#pf-image").value         = p ? p.image_url : "";
+    $("#pf-sort").value          = p ? p.sort_order : 0;
+    $("#pf-featured").checked    = p ? p.featured : false;
+    $("#pf-error").textContent   = "";
+    projectFormWrap.style.display = "block";
+    projectFormWrap.scrollIntoView({ behavior: "smooth" });
+  }
+
+  projectForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errEl = $("#pf-error");
+    errEl.textContent = "";
+
+    const id = $("#pf-id").value;
+    const payload = {
+      title:         $("#pf-title").value.trim(),
+      category:      $("#pf-category").value.trim(),
+      blurb:         $("#pf-blurb").value.trim(),
+      description:   $("#pf-description").value.trim(),
+      features:      $("#pf-features").value.split("\n").map(s => s.trim()).filter(Boolean),
+      technologies:  $("#pf-technologies").value.split(",").map(s => s.trim()).filter(Boolean),
+      github_url:    $("#pf-github").value.trim(),
+      live_demo_url: $("#pf-demo").value.trim(),
+      image_url:     $("#pf-image").value.trim(),
+      sort_order:    parseInt($("#pf-sort").value, 10) || 0,
+      featured:      $("#pf-featured").checked,
+    };
+
+    if (!payload.title) { errEl.textContent = "Title is required."; return; }
+
+    let result;
+    if (id) {
+      result = await supabase.from("projects").update(payload).eq("id", id);
+    } else {
+      result = await supabase.from("projects").insert(payload);
+    }
+
+    if (result.error) {
+      errEl.textContent = result.error.message;
+      return;
+    }
+
+    projectFormWrap.style.display = "none";
+    loadProjects();
+  });
+
+  // ── PORTFOLIO INFO ───────────────────────────────────────
+  async function loadPortfolio() {
+    const list = $("#portfolio-list");
+    list.innerHTML = '<p class="loading">Loading…</p>';
+
+    const { data, error } = await supabase
+      .from("portfolio_info").select("*").order("section", { ascending: true });
+    if (error) { list.innerHTML = '<p class="error-msg">Failed to load portfolio info.</p>'; return; }
+    if (!data.length) { list.innerHTML = '<p class="empty">No entries.</p>'; return; }
+
+    list.innerHTML = "";
+    data.forEach((info) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const h3 = document.createElement("h3");
+      text(h3, info.section);
+      card.appendChild(h3);
+
+      const titleP = document.createElement("p");
+      titleP.style.fontWeight = "600";
+      text(titleP, info.title);
+      card.appendChild(titleP);
+
+      const descP = document.createElement("p");
+      text(descP, info.description);
+      card.appendChild(descP);
+
+      // Inline edit
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const editBtn = document.createElement("button");
+      editBtn.className = "btn sm";
+      text(editBtn, "Edit");
+      editBtn.onclick = () => {
+        // Toggle inline edit form
+        let existing = card.querySelector(".inline-edit");
+        if (existing) { existing.remove(); return; }
+
+        const form = document.createElement("div");
+        form.className = "inline-edit edit-form";
+
+        const tLabel = document.createElement("label");
+        text(tLabel, "Title");
+        form.appendChild(tLabel);
+        const tInput = document.createElement("input");
+        tInput.value = info.title;
+        tInput.maxLength = 300;
+        form.appendChild(tInput);
+
+        const dLabel = document.createElement("label");
+        text(dLabel, "Description");
+        form.appendChild(dLabel);
+        const dArea = document.createElement("textarea");
+        dArea.value = info.description;
+        dArea.rows = 4;
+        dArea.maxLength = 10000;
+        form.appendChild(dArea);
+
+        const row = document.createElement("div");
+        row.className = "row";
+        const saveBtn = document.createElement("button");
+        saveBtn.className = "btn solid sm";
+        text(saveBtn, "Save");
+        saveBtn.onclick = async () => {
+          const { error: err } = await supabase
+            .from("portfolio_info")
+            .update({ title: tInput.value.trim(), description: dArea.value.trim() })
+            .eq("id", info.id);
+          if (err) { alert(err.message); return; }
+          loadPortfolio();
+        };
+        const cancelBtn = document.createElement("button");
+        cancelBtn.className = "btn sm";
+        text(cancelBtn, "Cancel");
+        cancelBtn.onclick = () => form.remove();
+        row.appendChild(saveBtn);
+        row.appendChild(cancelBtn);
+        form.appendChild(row);
+        card.appendChild(form);
+      };
+      actions.appendChild(editBtn);
+      card.appendChild(actions);
+
+      list.appendChild(card);
+    });
+  }
+
+  // ── Boot ─────────────────────────────────────────────────
+  init();
+})();
+</script>
+</body>
+</html>
