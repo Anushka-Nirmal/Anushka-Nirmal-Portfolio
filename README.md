@@ -2,122 +2,180 @@
 
 A personal portfolio website for **Anushka Nirmal**, a B.Tech Information Technology student at **VIT Pune** and an aspiring software developer interested in C++, Data Structures & Algorithms, web development, and AI.
 
-The portfolio brings together an introduction, project showcase, skills, education, and contact information in a colorful, interactive design.
+The portfolio showcases my introduction, projects, technical skills, education, and contact information through a colorful, interactive, and responsive design.
 
 ## ✨ Features
 
-- **Animated hero section** introducing Anushka and her interests.
-- **About section** sharing her learning journey and goals.
-- **Interactive project cards** that can be flipped to reveal project details and GitHub links.
-- **Dynamic project data** — fetched from Supabase, with hardcoded fallback.
-- **Contact form** that saves messages to the database (honeypot, rate limiting, validation).
-- **Admin dashboard** at `/admin` for managing messages, projects and portfolio info.
-- **Skills and technology highlights** for C++, DSA, AI, web development, Git, and learning.
-- **Education section** featuring B.Tech in Information Technology at VIT Pune.
-- **Responsive layout** for desktop, tablet, and mobile screens.
-- **Motion and visual effects**, including scroll reveals, animated backgrounds, cursor interactions, and a 3D-style cube.
+- Animated hero section introducing me and my interests.
+- About section highlighting my learning journey and goals.
+- Interactive project cards with project details and GitHub links.
+- Dynamic project data with database integration and fallback data.
+- Contact form with validation and anti-spam protection.
+- Admin dashboard for managing messages, projects, and portfolio information.
+- Skills and technology highlights.
+- Education section featuring B.Tech in Information Technology at VIT Pune.
+- Responsive layout for desktop, tablet, and mobile.
+- Scroll animations, animated backgrounds, cursor interactions, and visual effects.
+- Accessibility considerations, including keyboard focus styles and reduced-motion support.
 
-## 🏗 Architecture
+## 🧑‍💻 About Me
 
-```
-Frontend (existing bundle)  ──▶  Vercel Serverless (/api)  ──▶  Supabase PostgreSQL
-Admin   (admin/index.html)  ──▶  Supabase JS (anon key + RLS)
-```
+I'm Anushka, a B.Tech IT student at VIT Pune who enjoys turning ideas and problems into useful technology.
 
-- **`/api/contact`** — POST, validates & stores messages (service key, bypasses RLS).
-- **`/api/projects`** — GET, returns all projects (anon key, public read via RLS).
-- **`/api/portfolio`** — GET, returns portfolio info rows (anon key, public read via RLS).
-- **`/api/config`** — GET, returns public Supabase URL and anon key for the admin page.
+I'm building my foundations in C++ and Data Structures & Algorithms, growing as a web developer, and exploring AI applications in areas such as healthcare and agriculture.
+
+## 🚀 Projects
+
+### 1. PregAI-Rural
+**AI-Based Rural Maternal Healthcare Platform**
+
+An AI-assisted platform focused on pregnancy monitoring and improving access to maternal healthcare in rural communities.
+
+**Highlights:**
+- Pregnancy risk assessment using a rule-based AI engine
+- Antenatal care (ANC) tracking
+- Patient profile and pregnancy information management
+- Role-based access for patients, ASHA workers, and doctors
+- Backend and database integration
+
+🔗 [View Repository](https://github.com/GouriMundada/PregAI-Rural)
+
+### 2. SoilSathi
+**AI-Based Agricultural Assistance Platform**
+
+A farmer-friendly platform offering soil-based fertilizer recommendations, crop disease information, and weather updates.
+
+**Highlights:**
+- Soil-based fertilizer recommendations
+- Crop disease information and assistance
+- Weather updates
+- English, Hindi, and Marathi support
+
+🔗 [View Repository](https://github.com/Anushka-Nirmal/asep)
+
+### 3. Bite-VIT
+**Canteen Project for VIT Pune**
+
+A web-based project designed for the VIT Pune canteen.
+
+**Technologies:** React, Vite, Tailwind CSS, GSAP, Axios
+
+🔗 [View Repository](https://github.com/Anushka-Nirmal/Bite-vit_new)
+
+### 4. Skill Spark AI
+**Skill-to-Internship Matching Platform**
+
+A platform concept focused on matching users' skills with relevant internship opportunities.
+
+🔗 [View Repository](https://github.com/Anushka-Nirmal/skill-spark-ai-46)
+
+### 5. RiskWatch-Pune
+**GIS-Based Road Safety System**
+
+A GIS-based system for road accident hotspot analysis and risk prediction in Pune city.
+
+🔗 [View Repository](https://github.com/Anushka-Nirmal/RiskWatch-Pune)
+
+## 🛠️ Technologies & Tools
+
+- **HTML5** — Page structure
+- **CSS3** — Styling, animations, gradients, transitions, and responsive design
+- **JavaScript** — Interactions and dynamic UI behavior
+- **React** — Bundled frontend application
+- **C++** — Programming and problem-solving
+- **Data Structures & Algorithms**
+- **Git & GitHub**
+- **Supabase** — Database and backend services
+- **Vercel** — Deployment
+
+### Design & Typography
+
+- Bricolage Grotesque
+- Instrument Sans
+
+## 🏗️ Architecture
+
+The portfolio uses a frontend with API endpoints and Supabase for database functionality.
+
+
+Frontend
+   │
+   ▼
+Vercel Serverless API
+   │
+   ▼
+Supabase PostgreSQL
+
+## API Endpoints
+- /api/contact — Validates and stores contact messages.
+- /api/projects — Fetches public project data.
+- /api/portfolio — Fetches portfolio information.
+- /api/config — Provides public configuration for the admin interface.
 
 ## 📂 Project Structure
+.
+├── Anushka Nirmal Portfolio.html
+├── admin/
+│   └── index.html
+├── api/
+│   ├── contact.js
+│   ├── projects.js
+│   ├── portfolio.js
+│   └── config.js
+├── supabase/
+│   └── schema.sql
+├── vercel.json
+├── patch_portfolio.py
+├── .env.example
+├── .gitignore
+└── README.md
 
-```
-Anushka Nirmal Portfolio.html   ← patched frontend (design untouched)
-admin/index.html                ← protected admin dashboard
-api/contact.js                  ← contact form handler
-api/projects.js                 ← public projects endpoint
-api/portfolio.js                ← public portfolio info endpoint
-api/config.js                   ← public config (anon key only)
-supabase/schema.sql             ← database schema + seed data + RLS
-vercel.json                     ← headers, rewrites, security
-patch_portfolio.py              ← reproducible patch script
-.env.example                    ← required environment variables
-.gitignore
-README.md
-```
+## ▶️ Run Locally
 
-## 🚀 Setup & Deployment
+Option 1: Open Directly
+1. Clone the repository.
+2. Navigate to the project folder.
+3. Open Anushka Nirmal Portfolio.html in your browser.
 
-### 1. Create a Supabase Project
+Option 2: Using VS Code
+1. Open the project folder in Visual Studio Code.
+2. Open Anushka Nirmal Portfolio.html.
+3. Use the Live Server extension to preview the website locally.
 
-1. Go to [supabase.com](https://supabase.com) and create a free project.
-2. Open the **SQL Editor** in the Supabase dashboard.
-3. Copy the entire contents of `supabase/schema.sql` and run it.
-4. Confirm the tables (`contact_messages`, `projects`, `portfolio_info`, `admin_users`, `rate_limits`) were created under **Table Editor**.
+The portfolio uses Google Fonts, so an internet connection may be required for the intended typography.
 
-### 2. Create the Admin User
+## 🗄️ Backend Setup
+If using the Supabase-integrated version:
+1. Create a project on Supabase.
+2. Open the SQL Editor.
+3. Run the SQL file located at supabase/schema.sql.
+4. Configure the required environment variables.
+5. Deploy the project using Vercel.
 
-1. In the Supabase dashboard, go to **Authentication** → **Users** → **Add user**.
-2. Enter your admin email (e.g. `anushkanirmal294@gmail.com`) and a strong password.
-3. Copy the user's **UUID** from the users list.
-4. In the SQL Editor, run:
-   ```sql
-   INSERT INTO admin_users (id, email) VALUES ('<paste-uuid>', '<your-email>');
-   ```
+## Environment Variables
 
-### 3. Copy Your Keys
+SUPABASE_URL = Supabase project URL
+SUPABASE_ANON_KEY =	Public anonymous key
+SUPABASE_SERVICE_KEY =	Server-side service role key (keep secret)
 
-From **Project Settings** → **API**:
-- `SUPABASE_URL` — the project URL (e.g. `https://abc123.supabase.co`)
-- `SUPABASE_ANON_KEY` — the `anon` / `public` key
-- `SUPABASE_SERVICE_KEY` — the `service_role` key (keep secret!)
+## 🚀 Deployment
+The portfolio can be deployed using Vercel.
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Configure environment variables if backend integration is enabled.
+4. Deploy the project.
+5. Test the portfolio, project links, and contact functionality.
 
-### 4. Deploy to Vercel
-
-1. Push this repo to GitHub (make sure `.env` is in `.gitignore`).
-2. Import the repo in [vercel.com](https://vercel.com).
-3. In **Settings → Environment Variables**, add:
-   | Name | Value |
-   |------|-------|
-   | `SUPABASE_URL` | `https://your-project.supabase.co` |
-   | `SUPABASE_ANON_KEY` | `eyJ…your-anon-key` |
-   | `SUPABASE_SERVICE_KEY` | `eyJ…your-service-key` |
-4. Deploy. Vercel auto-detects `vercel.json` and the `/api` directory.
-
-### 5. Verify
-
-- Visit your site — projects should load from the database.
-- Submit the contact form — check the `contact_messages` table.
-- Go to `/admin` — log in with the admin account.
-- Confirm a non-admin email is rejected.
-
-## 🔒 Security
-
-- **Row Level Security** — public can only SELECT `projects` and `portfolio_info`. No public access to `contact_messages` or `admin_users`.
-- **Service key** is used only in `/api/contact` (server-side) to insert messages. It's never sent to the browser.
-- **Admin check** — the admin page verifies the user exists in `admin_users` after login. Non-admin accounts are signed out.
-- **Security headers** — `vercel.json` adds `X-Frame-Options`, `X-Content-Type-Options`, `X-XSS-Protection`, `Referrer-Policy`, and `Permissions-Policy`.
-- **Admin noindex** — `/admin` routes have `X-Robots-Tag: noindex, nofollow`.
-- **Contact form anti-spam** — honeypot field, minimum fill-time check (2s), link-count limit (3), IP rate limiting (5/hour).
-
-## 🧪 Re-running the Patch
-
-If you need to re-apply the frontend patches from scratch:
-
-```bash
-# Restore the backup
-copy "Anushka Nirmal Portfolio.html.bak" "Anushka Nirmal Portfolio.html"
-
-# Run the patch
-python patch_portfolio.py "Anushka Nirmal Portfolio.html"
-```
 
 ## 📬 Contact
+- Email: anushkanirmal294@gmail.com
+- GitHub: Anushka-Nirmal
+- LinkedIn: Anushka Nirmal
+Feel free to connect for collaboration, learning opportunities, or project discussions.
 
-- **Email:** [anushkanirmal294@gmail.com](mailto:anushkanirmal294@gmail.com)
-- **GitHub:** [Anushka-Nirmal](https://github.com/Anushka-Nirmal)
-- **LinkedIn:** [anushka-nirmal](https://www.linkedin.com/in/anushka-nirmal)
-
----
-
-Made with curiosity, creativity, and a love for building useful technology. 💗
+## 🌱 Future Improvements
+- Add project screenshots and live demo links.
+- Showcase academic achievements and relevant coursework.
+- Expand the project showcase.
+- Continue improving the portfolio design and user experience.
+- Add new skills and projects as I continue learning.
